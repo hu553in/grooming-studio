@@ -131,9 +131,9 @@ export default function ServicesSection() {
       const serviceId = hash.split('-')[1];
       const service = services.find(s => s.id === serviceId);
       return service ?? null;
-    } else {
-      return null;
     }
+
+    return null;
   }, [hash]);
 
   const openModal = useCallback(

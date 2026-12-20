@@ -13,7 +13,7 @@ const NotFound = () => {
     if (!tag) {
       tag = document.createElement('meta');
       tag.setAttribute('name', 'robots');
-      document.head.appendChild(tag);
+      document.head.append(tag);
     }
 
     tag.setAttribute('content', 'noindex, nofollow');

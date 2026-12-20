@@ -166,7 +166,6 @@ export default function Header({
             </nav>
 
             <a
-              role='button'
               href='https://dikidi.net/1886438'
               onClick={() => {
                 extLink('https://dikidi.net/1886438');

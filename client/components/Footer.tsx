@@ -128,7 +128,6 @@ export default function Footer() {
                 extLink('https://go.2gis.com/7WKry');
               }}
               target='_blank'
-              role='button'
               rel='noopener noreferrer'
               className={cn(
                 'bg-custom-dark-pink',

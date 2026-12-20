@@ -1,3 +1,4 @@
+/* oxlint-disable import/max-dependencies -- Landing page composes all top-level sections and lazy route chunks. */
 import { lazy, Suspense, useEffect } from 'react';
 
 import AboutSection from '@/components/AboutSection';
@@ -14,8 +15,7 @@ const ReviewsSection = lazy(() => import('@/components/ReviewsSection'));
 const Footer = lazy(() => import('@/components/Footer'));
 
 const SECTION_ORDER = ['about', 'founder', 'gallery', 'services', 'reviews', 'contacts'] as const;
-type SectionId = (typeof SECTION_ORDER)[number];
-const SECTION_IDS = new Set<SectionId>(SECTION_ORDER);
+const SECTION_IDS = new Set<string>(SECTION_ORDER);
 
 const scrollToElement = (element: HTMLElement, headerHeight: number) => {
   const targetTop = element.getBoundingClientRect().top + window.scrollY - headerHeight;
@@ -43,7 +43,7 @@ export default function Index() {
       return;
     }
 
-    const sectionId = hash.replace(/^#/, '') as SectionId;
+    const sectionId = hash.replace(/^#/u, '');
     if (!SECTION_IDS.has(sectionId)) {
       return;
     }
@@ -65,7 +65,7 @@ export default function Index() {
       }
     };
 
-    tryScroll(50); // 50 attempts with 100ms delay
+    tryScroll(50);
 
     return () => {
       if (frameId !== null) {

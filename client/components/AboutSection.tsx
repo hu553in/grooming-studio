@@ -67,9 +67,9 @@ export default function AboutSection() {
         </div>
 
         <div className={cn('grid', 'grid-cols-1', 'md:grid-cols-2', 'lg:grid-cols-4', 'gap-6')}>
-          {features.map((feature, index) => (
+          {features.map(feature => (
             <div
-              key={index}
+              key={feature.title}
               className={cn(
                 feature.color,
                 'text-custom-dark-blue',
@@ -107,6 +107,7 @@ export default function AboutSection() {
               <h3 className={cn('text-2xl', 'font-semibold', 'mb-2')}>{feature.title}</h3>
               <p
                 className={cn('text-md', 'leading-relaxed', 'pl-16', 'lg:pl-0')}
+                // oxlint-disable-next-line react/no-danger -- Static local description markup; no user input.
                 dangerouslySetInnerHTML={{
                   __html: showShort ? feature.descriptionShort : feature.description,
                 }}

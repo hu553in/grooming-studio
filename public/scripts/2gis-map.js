@@ -21,7 +21,7 @@
 
   window.DGWidgetLoader = function (config) {
     config.containerNode.innerHTML = '';
-    config.containerNode.appendChild(
+    config.containerNode.append(
       createIframe({
         width: config.width.toString(),
         height: config.height.toString(),

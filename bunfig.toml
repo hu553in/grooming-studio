@@ -1,5 +1,5 @@
 [install]
-minimumReleaseAge = 259200
+minimumReleaseAge = "3d"
 
 [fmt]
 arrowParens = "avoid"
@@ -12,9 +12,44 @@ proseWrap = "always"
 quoteProps = "as-needed"
 semi = true
 singleQuote = true
+sortImports = true
+sortPackageJson = { sortScripts = true }
 tabWidth = 2
 trailingComma = "es5"
 useTabs = false
 
 [fmt.sortTailwindcss]
 stylesheet = "./client/global.css"
+
+[lint]
+reportUnusedDisableDirectives = "error"
+typeAware = true
+
+[lint.categories]
+correctness = "error"
+pedantic = "error"
+perf = "error"
+suspicious = "error"
+
+[lint.rules]
+"import/no-unassigned-import" = ["error", { allow = ["**/*.css"] }]
+"max-lines-per-function" = "off"
+"no-alert" = "error"
+"no-console" = ["error", { allow = ["error"] }]
+"prefer-const" = "error"
+"react-perf/jsx-no-jsx-as-prop" = "off"
+"react-perf/jsx-no-new-function-as-prop" = "off"
+"react-perf/jsx-no-new-object-as-prop" = "off"
+"react/no-danger" = "error"
+"react/only-export-components" = ["error", { allowConstantExport = true }]
+"react/self-closing-comp" = "error"
+"typescript/ban-ts-comment" = [
+  "error",
+  { minimumDescriptionLength = 3, "ts-check" = false, "ts-expect-error" = "allow-with-description" },
+]
+"typescript/consistent-return" = "off"
+"typescript/no-explicit-any" = "error"
+"typescript/prefer-readonly-parameter-types" = "off"
+"typescript/return-await" = ["error", "always"]
+"typescript/strict-boolean-expressions" = ["error", { allowNullableString = true }]
+"unicorn/prefer-query-selector" = "off"

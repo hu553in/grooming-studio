@@ -17,21 +17,20 @@ const config = {
   org: ['70000001103444909'],
 };
 
+declare global {
+  interface Window {
+    DGWidgetLoader?: (options: typeof config & { containerNode: HTMLDivElement }) => void;
+  }
+}
+
 export default function Map2GIS({ className }: { className?: string }) {
   const scriptStatus = useScript('/scripts/2gis-map.js');
   const ref = useRef<HTMLDivElement>(null);
   const isDesktop = useMediaQuery('(min-width: 1024px)');
 
   useEffect(() => {
-    if (scriptStatus === 'ready' && ref.current) {
-      // @ts-expect-error - window.DGWidgetLoader is not typed
-      if (!window.DGWidgetLoader) {
-        return;
-      }
-
-      // @ts-expect-error - window.DGWidgetLoader is not typed
-      // eslint-disable-next-line @typescript-eslint/no-unsafe-call
-      new window.DGWidgetLoader({
+    if (scriptStatus === 'ready' && ref.current && window.DGWidgetLoader) {
+      window.DGWidgetLoader({
         ...config,
         containerNode: ref.current,
       });

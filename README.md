@@ -1,20 +1,13 @@
 # Grooming studio website
 
 [![CI](https://github.com/hu553in/grooming-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/hu553in/grooming-studio/actions/workflows/ci.yml)
+[![Vercel Deploy](https://deploy-badge.vercel.app/vercel/grooming-studio-hu553in)](https://grooming-studio-hu553in.vercel.app/)
 
 Website for [a pet grooming studio](https://grooming-studio-hu553in.vercel.app) in Omsk, Russia.
 
-## What it does
-
-- Builds a React and TypeScript SPA with Vite
-- Serves static pages, public assets, fonts, icons, sitemap, and robots metadata
-- Uses a Vercel SPA fallback so direct route visits resolve to `index.html`
-
-## Requirements
-
-- Bun for local development
-
 ## Setup
+
+Requires Bun, plus `actionlint` and `cog` for local checks.
 
 ```bash
 bun ci
@@ -23,23 +16,15 @@ bun dev
 
 Open <http://localhost:5173>.
 
-## Runtime behavior
-
-- Vite builds the static site for Vercel
-- `vercel.json` first serves existing files, then rewrites unmatched paths to `index.html`
-
 ## Development
 
 ```bash
 bun check:all
 ```
 
-Use `bun check:fix` to apply supported fixes before the full check.
+Use `bun check:fix` to apply supported fixes before the full check, or `bun check:static` for
+offline static checks. `bun run build` writes the production build to `dist/`.
 
-`bun run build` writes the production build to `dist/`.
+## License
 
-## Tech stack
-
-- React, TypeScript
-- Tailwind CSS, Vite
-- ESLint, Stylelint, Knip
+[MIT](LICENSE)
